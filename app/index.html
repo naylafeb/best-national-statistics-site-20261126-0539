@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NusaStats — Statistik Indonesia: Penduduk, Ekonomi, Pendidikan &amp; Kesehatan</title>
+<meta name="description" content="Portal statistik Indonesia: peta interaktif 38 provinsi, penduduk 283,5 juta, PDB US$1,4 triliun, pendidikan dan kesehatan — dengan sumber dan tahun untuk setiap angka.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='bold' fill='white' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="main.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#/">Nusa<b>Stats</b><small>Statistik Indonesia</small></a>
+    <nav class="main-nav" aria-label="Navigasi utama">
+      <a href="#peta">Peta</a>
+      <a href="#topik">Topik</a>
+      <a href="#tabel">Provinsi</a>
+      <a href="#bandingkan">Bandingkan</a>
+      <a href="#sumber">Sumber</a>
+    </nav>
+    <button type="button" class="chip" id="theme-toggle" aria-pressed="false">🌙 Mode gelap</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Indonesia dalam <em>angka</em>: 283,5 juta penduduk, 38 provinsi, satu peta.</h1>
+    <p class="lede">Portal statistik nasional Indonesia — dari Sabang sampai Merauke. Klik provinsi mana pun pada peta untuk melihat penduduk, luas, PDRB, dan IPM-nya. Setiap angka di halaman ini disertai sumber dan tahunnya.</p>
+  </section>
+
+  <section class="map-section" id="peta" aria-labelledby="map-title">
+    <h2 id="map-title">Peta Indonesia — 38 Provinsi</h2>
+    <p class="section-sub">Peta interaktif: arahkan kursor untuk melihat nama provinsi, klik untuk membuka detailnya. Saring berdasarkan gugus kepulauan.</p>
+    <div id="region-filter" role="group" aria-label="Saring peta berdasarkan wilayah"></div>
+    <div class="map-layout">
+      <div class="map-card">
+        <svg id="map" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="map-legend" aria-label="Legenda warna wilayah">
+          <span><i style="background:#0f766e"></i>Sumatera</span>
+          <span><i style="background:#b45309"></i>Jawa</span>
+          <span><i style="background:#15803d"></i>Kalimantan</span>
+          <span><i style="background:#7c3aed"></i>Sulawesi</span>
+          <span><i style="background:#db2777"></i>Maluku</span>
+          <span><i style="background:#0369a1"></i>Papua</span>
+          <span><i style="background:#ca8a04"></i>Bali &amp; Nusa Tenggara</span>
+        </div>
+      </div>
+      <div class="side-panel">
+        <div class="panel-card" id="panel" aria-live="polite"></div>
+        <div class="panel-card">
+          <label for="prov-search"><strong>Cari provinsi</strong></label>
+          <input class="search" id="prov-search" type="search" placeholder="Ketik nama provinsi atau ibu kota…" autocomplete="off">
+          <p class="src" id="prov-count">38 dari 38 provinsi</p>
+          <ul id="prov-list"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="kpi-strip" aria-label="Angka utama nasional">
+    <div class="kpis" id="kpis"></div>
+    <p class="src">Penduduk: BPS 2024 · PDB &amp; PDB per kapita: Bank Dunia 2024 · Harapan hidup &amp; kemiskinan: BPS 2024. Angka provinsi adalah perkiraan yang dibulatkan dari publikasi BPS 2024.</p>
+  </section>
+
+  <section class="section" id="topik" aria-labelledby="topik-title">
+    <h2 id="topik-title">Statistik menurut topik</h2>
+    <p class="section-sub">Empat lensa atas data yang sama: ekonomi, penduduk, pendidikan, dan kesehatan.</p>
+    <div class="tabs" role="tablist" aria-label="Topik statistik">
+      <button type="button" class="tab active" data-tab="ekonomi" role="tab" aria-selected="true">💰 Ekonomi</button>
+      <button type="button" class="tab" data-tab="penduduk" role="tab" aria-selected="false">👥 Penduduk</button>
+      <button type="button" class="tab" data-tab="pendidikan" role="tab" aria-selected="false">🎓 Pendidikan</button>
+      <button type="button" class="tab" data-tab="kesehatan" role="tab" aria-selected="false">❤️ Kesehatan</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-ekonomi" role="tabpanel">
+      <div class="grid-2">
+        <article class="card">
+          <h3>PDB 2019–2024 (US$ miliar)</h3>
+          <p class="src">Sumber: Bank Dunia, 2024.</p>
+          <div id="chart-gdp"></div>
+          <p>Setelah kontraksi 2020, PDB Indonesia tumbuh kembali dan mencapai US$1.396 miliar pada 2024 — ekonomi terbesar di Asia Tenggara.</p>
+        </article>
+        <article class="card">
+          <h3>Struktur ekonomi menurut sektor (% PDB, 2024)</h3>
+          <p class="src">Sumber: BPS, 2024.</p>
+          <div id="chart-sectors"></div>
+          <p>Manufaktur tetap penyumbang terbesar, diikuti perdagangan dan pertanian. Jasa secara keseluruhan menyumbang sekitar 44% PDB.</p>
+        </article>
+      </div>
+      <div class="grid-2" style="margin-top:16px">
+        <article class="card">
+          <h3>Indikator ekonomi kunci</h3>
+          <ul class="fact-list">
+            <li><span>Pengangguran terbuka (Agu 2024)</span><b>4,91%</b></li>
+            <li><span>Inflasi tahunan (Des 2024)</span><b>1,57%</b></li>
+            <li><span>Tingkat kemiskinan (Sep 2024)</span><b>8,57%</b></li>
+            <li><span>Koefisien Gini (2024)</span><b>0,379</b></li>
+          </ul>
+          <p class="src">Sumber: BPS, 2024.</p>
+        </article>
+        <article class="card">
+          <h3>Lima kota terbesar</h3>
+          <p class="src">Penduduk kota (proper), perkiraan BPS 2024, dalam juta jiwa.</p>
+          <ol id="cities-list"></ol>
+        </article>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-penduduk" role="tabpanel">
+      <div class="grid-2">
+        <article class="card">
+          <h3>Penduduk menurut gugus kepulauan (juta jiwa, 2024)</h3>
+          <p class="src">Sumber: BPS, 2024 (perkiraan).</p>
+          <div id="chart-islands"></div>
+          <p>Lebih dari separuh penduduk Indonesia tinggal di Jawa — pulau yang luasnya hanya sekitar 7% wilayah daratan.</p>
+        </article>
+        <article class="card">
+          <h3>Fakta penduduk</h3>
+          <ul class="fact-list">
+            <li><span>Total penduduk (2024)</span><b>283,5 juta</b></li>
+            <li><span>Luas wilayah daratan</span><b>1.904.569 km²</b></li>
+            <li><span>Kepadatan rata-rata</span><b>149 jiwa/km²</b></li>
+            <li><span>Provinsi terbanyak penduduknya</span><b>Jawa Barat (50,4 jt)</b></li>
+            <li><span>Provinsi tersedikit penduduknya</span><b>Papua Selatan (0,5 jt)</b></li>
+            <li><span>Kabupaten/kota</span><b>514</b></li>
+          </ul>
+          <p class="src">Sumber: BPS, 2024.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-pendidikan" role="tabpanel">
+      <div class="grid-2">
+        <article class="card">
+          <h3>Pendidikan dalam angka</h3>
+          <ul class="fact-list">
+            <li><span>Angka melek huruf usia 15+ (2024)</span><b>96,7%</b></li>
+            <li><span>Rata-rata lama sekolah (2024)</span><b>9,04 tahun</b></li>
+            <li><span>Harapan lama sekolah (2024)</span><b>13,2 tahun</b></li>
+            <li><span>IPM tertinggi: DKI Jakarta (2024)</span><b>84,2</b></li>
+            <li><span>IPM terendah: Papua Pegunungan (2024)</span><b>59,0</b></li>
+          </ul>
+          <p class="src">Sumber: BPS, 2024.</p>
+        </article>
+        <article class="card">
+          <h3>Apa artinya?</h3>
+          <p>Rata-rata lama sekolah 9 tahun berarti penduduk usia 25 tahun ke atas rata-rata menamatkan SMP. Kesenjangan IPM antarprovinsi masih lebar: 25 poin antara Jakarta dan Papua Pegunungan — tantangan pemerataan pendidikan terbesar Indonesia.</p>
+          <p>Gunakan tabel provinsi di bawah dan urutkan berdasarkan kolom IPM untuk melihat peringkat lengkapnya.</p>
+        </article>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-kesehatan" role="tabpanel">
+      <div class="grid-2">
+        <article class="card">
+          <h3>Kesehatan dalam angka</h3>
+          <ul class="fact-list">
+            <li><span>Harapan hidup saat lahir (2024)</span><b>74,0 tahun</b></li>
+            <li><span>Angka kematian bayi (2024)</span><b>~16 per 1.000 kelahiran</b></li>
+            <li><span>Prevalensi stunting balita (2023)</span><b>21,5%</b></li>
+            <li><span>Cakupan JKN (2024)</span><b>~98% penduduk</b></li>
+          </ul>
+          <p class="src">Sumber: BPS 2024; Kemenkes / SSGI 2023; BPJS Kesehatan 2024.</p>
+        </article>
+        <article class="card">
+          <h3>Apa artinya?</h3>
+          <p>Harapan hidup naik dari sekitar 71 tahun pada 2010 menjadi 74 tahun pada 2024. Stunting turun perlahan tetapi masih menimpa satu dari lima balita — prioritas kesehatan nasional yang tercantum dalam RPJMN.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tabel" aria-labelledby="tabel-title">
+    <h2 id="tabel-title">Tabel 38 provinsi</h2>
+    <p class="section-sub">Klik judul kolom untuk mengurutkan. Cari berdasarkan nama provinsi atau ibu kota.</p>
+    <div class="table-tools">
+      <input class="search" id="table-search" type="search" placeholder="Cari provinsi…" autocomplete="off">
+      <span class="src" id="table-count">38 provinsi ditampilkan</span>
+    </div>
+    <div class="table-wrap">
+      <table id="prov-table">
+        <thead><tr>
+          <th>#</th>
+          <th data-sort="name">Provinsi</th>
+          <th data-sort="region">Wilayah</th>
+          <th data-sort="capital">Ibu kota</th>
+          <th data-sort="pop">Penduduk (jt)</th>
+          <th data-sort="area">Luas (km²)</th>
+          <th data-sort="density">Kepadatan</th>
+          <th data-sort="grdp">PDRB</th>
+          <th data-sort="hdi">IPM</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="src">Sumber: BPS 2024 (perkiraan, dibulatkan). Kepadatan dihitung dari penduduk dibagi luas. PDRB dalam Rp triliun, harga berlaku 2024.</p>
+  </section>
+
+  <section class="section" id="bandingkan" aria-labelledby="bandingkan-title">
+    <h2 id="bandingkan-title">Bandingkan dua provinsi</h2>
+    <p class="section-sub">Pilih dua provinsi dan lihat perbandingannya berdampingan.</p>
+    <div class="compare-controls">
+      <label>Provinsi A
+        <select id="cmp-a"></select>
+      </label>
+      <button type="button" class="chip" id="cmp-swap" aria-label="Tukar provinsi">⇄ Tukar</button>
+      <label>Provinsi B
+        <select id="cmp-b"></select>
+      </label>
+    </div>
+    <div class="card">
+      <div id="cmp-result"></div>
+      <div class="compare-bars">
+        <div><h4 id="cmp-pop-label">Penduduk</h4><div id="cmp-pop"></div></div>
+        <div><h4 id="cmp-grdp-label">PDRB</h4><div id="cmp-grdp"></div></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer" id="sumber">
+  <div class="wrap">
+    <h2>Sumber data &amp; metodologi</h2>
+    <p>Angka nasional: <strong>BPS (Badan Pusat Statistik)</strong> — Statistik Indonesia 2024, Sensus &amp; proyeksi penduduk pertengahan 2024; <strong>Bank Dunia</strong> — World Development Indicators 2024 (PDB US$1.396 miliar, PDB per kapita US$4.925); <strong>IMF</strong> — World Economic Outlook 2024. Angka provinsi adalah perkiraan yang dibulatkan dari publikasi BPS 2024 dan dapat berbeda sedikit dari rilis resmi terbaru. Peta adalah penyederhanaan grafis asli untuk keperluan visualisasi, bukan peta batas resmi. NusaStats adalah proyek independen dan bukan situs resmi BPS.</p>
+    <p>Seluruh situs ini statis dan bekerja tanpa koneksi internet: tidak ada permintaan jaringan eksternal, tidak ada pelacak.</p>
+  </div>
+</footer>
+</body>
+</html>
